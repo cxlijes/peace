@@ -1,0 +1,295 @@
+:root {
+  color: #233040;
+  background: #edf0f3;
+  font: 15px/1.45 Arial, sans-serif;
+  --line: #c6d0da;
+  --link: #244e78;
+  --panel: #f2f5f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page_container {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.header {
+  background: #27394b;
+  border-bottom: 3px solid #182a3b;
+  color: #fff;
+}
+
+.header_inner {
+  padding-block: 14px;
+  font-size: 18px;
+}
+
+.main_layout {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  padding-block: 23px 34px;
+}
+
+.main_layout .main_navbar {
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.main_layout .main_navbar a {
+  display: block;
+  padding: 8px 11px;
+  color: var(--link);
+}
+
+.main_layout .main_navbar a + a {
+  border-top: 1px solid var(--line);
+}
+
+.main_layout .main_navbar a:hover {
+  background: var(--panel);
+}
+
+.main_layout .main_navbar a[aria-current="page"] {
+  box-shadow: inset 3px 0 #346087;
+  color: #223f5b;
+  background: #e6edf5;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+main {
+  min-width: 0;
+}
+
+nav[hidden] + main {
+  grid-column: 1 / -1;
+}
+
+h1 {
+  margin: 0 0 13px;
+  font-size: 24px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.skip_link {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  clip-path: inset(50%);
+  background: white;
+  padding: 5px 8px;
+}
+
+.skip_link:focus {
+  clip-path: none;
+}
+
+.content_panel {
+  border: 1px solid var(--line);
+  background: white;
+}
+
+#questionnaire .content_panel {
+  max-width: 685px;
+}
+
+.panel_title {
+  margin: 0;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 16px;
+}
+
+.panel_body {
+  padding: 13px;
+}
+
+.panel_body > :last-child {
+  margin-bottom: 0;
+}
+
+.form_fields {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: bold;
+}
+
+input, select, button {
+  font: inherit;
+}
+
+input:not([type="checkbox"]), select {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid #8a9aab;
+  padding: 5px 7px;
+  color: inherit;
+  background: white;
+}
+
+.form_checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-weight: normal;
+}
+
+.form_checkbox input {
+  flex: none;
+  margin: 3px 0 0;
+}
+
+.form_actions {
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+
+button {
+  min-height: 36px;
+  border: 1px solid #687c67;
+  padding: 4px 12px;
+  color: #243925;
+  background: #e4ede1;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d7e5d3;
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid #2362a2;
+  outline-offset: 2px;
+}
+
+[aria-invalid="true"] {
+  border-color: #9c2828;
+}
+
+.field_error {
+  display: block;
+  margin-top: 3px;
+  color: #9c2828;
+}
+
+.message {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.message.message_error {
+  border-color: #b98585;
+  color: #8a2828;
+}
+
+#roadmap-name {
+  overflow-wrap: anywhere;
+}
+
+.roadmap_measure,
+.roadmap_step h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.roadmap_measure {
+  text-align: right;
+}
+
+.roadmap_steps {
+  margin: 14px 0 0;
+  padding-left: 24px;
+}
+
+.roadmap_step {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: white;
+  break-inside: avoid;
+}
+
+.roadmap_step + .roadmap_step {
+  margin-top: 10px;
+}
+
+.roadmap_step::marker {
+  font-weight: bold;
+}
+
+.roadmap_step p,
+.roadmap_documents {
+  margin: 8px 0 0;
+}
+
+.roadmap_documents {
+  padding-left: 18px;
+}
+
+.roadmap_deadline time {
+  font-variant-numeric: tabular-nums;
+}
+
+
+@media (max-width: 690px) {
+  .page_container {
+    padding-inline: 12px;
+  }
+  .main_layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding-block: 13px 22px;
+  }
+  .main_layout .main_navbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .main_layout .main_navbar a + a {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media print {
+  :root {
+    background: white;
+  }
+  .header, .main_layout .main_navbar, .skip_link {
+    display: none;
+  }
+  .main_layout {
+    display: block;
+    padding: 0;
+  }
+}

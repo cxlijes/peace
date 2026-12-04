@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Меры государственной поддержки</title>
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="page_container header_inner">
+            <strong>Меры государственной поддержки</strong>
+        </div>
+    </header>
+
+    <div class="page_container main_layout">
+        <nav class="main_navbar" id="sections" aria-label="Разделы" hidden>
+            <a href="/questionnaire">Анкета</a>
+            <a href="/roadmap">Дорожная карта</a>
+        </nav>
+
+        <main id="content">
+            <p id="error" class="message message_error" role="alert" hidden></p>
+
+            <section id="questionnaire" hidden>
+                <h1>Анкета</h1>
+                <p id="notice" class="message" role="status" hidden></p>
+
+                <div class="content_panel">
+                    <h2 class="panel_title">Данные участника программы</h2>
+
+                    <form id="questionnaire-form" class="panel_body" action="/api/questionnaire" method="post" novalidate>
+                        <div class="form_fields">
+                            <div>
+                                <label for="fullName">ФИО</label>
+                                <input id="fullName" name="fullName" type="text" maxlength="200"
+                                    autocomplete="name" aria-describedby="fullName-error" required>
+                                <span id="fullName-error" class="field_error" hidden></span>
+                            </div>
+
+                            <div>
+                                <label for="citizenship">Гражданство</label>
+                                <input id="citizenship" name="citizenship" type="text" maxlength="100"
+                                    aria-describedby="citizenship-error" required>
+                                <span id="citizenship-error" class="field_error" hidden></span>
+                            </div>
+
+                            <div>
+                                <label for="entryDate">Дата въезда в РФ</label>
+                                <input id="entryDate" name="entryDate" type="date"
+                                    aria-describedby="entryDate-error" required>
+                                <span id="entryDate-error" class="field_error" hidden></span>
+                            </div>
+
+                            <div>
+                                <label class="form_checkbox">
+                                    <input id="isParticipantOrFamilyMember" name="isParticipantOrFamilyMember"
+                                        type="checkbox" value="true" aria-describedby="isParticipantOrFamilyMember-error" required>
+                                    Являюсь участником программы или членом семьи участника
+                                </label>
+                                <span id="isParticipantOrFamilyMember-error" class="field_error" hidden></span>
+                            </div>
+
+                            <div>
+                                <label for="measureCode">Мера поддержки</label>
+                                <select id="measureCode" name="measureCode" aria-describedby="measureCode-error" required>
+                                    <option value="">Выберите меру поддержки</option>
+                                </select>
+                                <span id="measureCode-error" class="field_error" hidden></span>
+                            </div>
+                        </div>
+
+                        <div class="form_actions">
+                            <button type="submit">Сохранить анкету</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="roadmap" hidden>
+                <h1>Дорожная карта</h1>
+
+                <div class="content_panel panel_body">
+                    <h2 id="roadmap-measure" class="roadmap_measure"></h2>
+                    <p>
+                        <strong id="roadmap-name"></strong><br>
+                        Дата въезда в РФ: <time id="roadmap-entry"></time>
+                    </p>
+                    <p id="no-steps" hidden></p>
+                </div>
+
+                <ol id="steps" class="roadmap_steps" aria-label="Шаги дорожной карты" hidden></ol>
+            </section>
+        </main>
+    </div>
+
+    <template id="step-template">
+        <li class="roadmap_step">
+            <h3 data-field="name"></h3>
+            <p data-field="action"></p>
+            <p data-field="agency" hidden></p>
+            <ul class="roadmap_documents" data-field="documents" hidden></ul>
+            <p class="roadmap_deadline" data-field="schedule" hidden>
+                <strong>Срок: <time data-field="deadline"></time></strong><br>
+                <span data-field="description"></span>
+            </p>
+        </li>
+    </template>
+</body>
+</html>
