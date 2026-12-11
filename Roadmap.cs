@@ -11,29 +11,46 @@ public sealed record Roadmap(Questionnaire Questionnaire, IReadOnlyList<RoadmapS
 
 public sealed class RoadmapRuleRepository
 {
-    private static readonly Dictionary<string, IReadOnlyList<RoadmapRule>> Rules = new()
-    {
-        [SupportMeasure.StateSupport.Code] =
-        [
-            new("Записаться на прием", "Управление по вопросам миграции МВД России",
-                "Предварительно запишитесь на прием", []),
-            new("Обратиться в управление", "Управление по вопросам миграции МВД России",
-                "Обратитесь в управление за мерами господдержки", [],
-                DeadlineRule.FifteenWorkingDays, "В течение 15 рабочих дней с даты въезда в РФ")
-        ],
-        [SupportMeasure.RelocationCompensation.Code] =
-        [
-            new("Подготовить документы об оплате", null,
-                "Соберите подтверждения оплаты по вашим расходам на переселение",
-                ["Документы об оплате проезда, перевозки имущества или иных расходов на переселение"]),
-            new("Подать заявление на компенсацию", null,
-                "Подайте заявление на компенсацию расходов на переселение", [],
-                DeadlineRule.OneYear, "В течение одного года с даты въезда в РФ")
-        ]
-    };
+    private static readonly IReadOnlyList<(Predicate<Questionnaire> AppliesTo, IReadOnlyList<RoadmapRule> Steps)> Rules =
+    [
+        (
+            questionnaire => questionnaire.IsParticipantOrFamilyMember
+                && questionnaire.SupportMeasure.Code == SupportMeasure.StateSupport.Code,
+            [
+                new("Записаться на прием", "Управление по вопросам миграции МВД России",
+                    "Предварительно запишитесь на прием", []),
+                new("Обратиться в управление", "Управление по вопросам миграции МВД России",
+                    "Обратитесь в управление за мерами господдержки", [],
+                    DeadlineRule.FifteenWorkingDays, "В течение 15 рабочих дней с даты въезда в РФ")
+            ]),
+        (
+            questionnaire => questionnaire.IsParticipantOrFamilyMember
+                && questionnaire.SupportMeasure.Code == SupportMeasure.RelocationCompensation.Code,
+            [
+                new("Подготовить документы об оплате", null,
+                    "Соберите подтверждения оплаты по вашим расходам на переселение",
+                    ["Документы об оплате проезда, перевозки имущества или иных расходов на переселение"]),
+                new("Подать заявление на компенсацию", null,
+                    "Подайте заявление на компенсацию расходов на переселение", [],
+                    DeadlineRule.OneYear, "В течение одного года с даты въезда в РФ")
+            ])
+    ];
 
-    public IReadOnlyList<RoadmapRule> GetRoadmapStepsByRule(SupportMeasure measure) =>
-        Rules.GetValueOrDefault(measure.Code) ?? [];
+    internal IEnumerable<RoadmapRule> GetApplicableSteps(Questionnaire questionnaire)
+    {
+        foreach (var rule in Rules)
+        {
+            if (!rule.AppliesTo(questionnaire))
+            {
+                continue;
+            }
+
+            foreach (var step in rule.Steps)
+            {
+                yield return step;
+            }
+        }
+    }
 }
 
 public sealed class RoadmapService
@@ -49,7 +66,7 @@ public sealed class RoadmapService
     {
         var steps = new List<RoadmapStep>();
 
-        foreach (var rule in rules.GetRoadmapStepsByRule(questionnaire.SupportMeasure))
+        foreach (var rule in rules.GetApplicableSteps(questionnaire))
         {
             var deadline = CalculateDeadline(questionnaire.EntryDate, rule.DeadlineRule);
             steps.Add(new RoadmapStep(rule, deadline));
